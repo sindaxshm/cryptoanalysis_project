@@ -1,0 +1,1 @@
+The quick brown fox jumps over the lazy dog. This is a secret message that we will encrypt and then attempt to cryptanalyze automatically. Frequency analysis works best on longer texts like this one.
