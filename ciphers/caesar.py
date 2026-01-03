@@ -1,4 +1,7 @@
 from utils.common import clean_text, letter_to_num, num_to_letter, ALPHABET_SIZE
+"""Very simple: each letter shifted by fixed amount.
+We use clean_text() to preprocess.
+Decryption reuses encryption logic with -shift."""
 
 def caesar_encrypt(plaintext: str, shift: int) -> str:
     """

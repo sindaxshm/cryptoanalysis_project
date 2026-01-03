@@ -1,5 +1,3 @@
-# network/server.py
-
 # IMPORTANT: Run this module from the project root using:
 # python -m network.server
 # NOT: python network/server.py
@@ -8,14 +6,13 @@ import socket
 import random
 from ciphers.caesar import caesar_encrypt
 from ciphers.affine import affine_encrypt
-from ciphers.vigenere import vigenere_encrypt
 from ciphers.transposition import transposition_encrypt
 
 # List of available ciphers with their encrypt functions and example keys
 CIPHERS = [
+
     {"name": "Caesar",       "encrypt": caesar_encrypt,       "key_gen": lambda: random.randint(1, 25)},
     {"name": "Affine",       "encrypt": affine_encrypt,       "key_gen": lambda: (random.choice([1,3,5,7,9,11,15,17,19,21,23,25]), random.randint(0, 25))},
-    {"name": "Vigenère",     "encrypt": vigenere_encrypt,     "key_gen": lambda: "SECRETKEY"},  # Fixed for demo consistency, or randomize
     {"name": "Transposition","encrypt": transposition_encrypt,"key_gen": lambda: "ZEBRAS"},
 ]
 

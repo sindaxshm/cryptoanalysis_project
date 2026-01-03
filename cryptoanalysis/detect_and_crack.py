@@ -1,6 +1,5 @@
 from cryptoanalysis.crack_caesar import crack_caesar
 from cryptoanalysis.crack_affine import crack_affine
-from cryptoanalysis.crack_vigenere import crack_vigenere
 from cryptoanalysis.crack_transposition import crack_transposition
 from utils.scoring import score_plaintext
 
@@ -22,11 +21,6 @@ def detect_and_crack(ciphertext: str) -> dict:
     affine_result = crack_affine(ciphertext)
     results.append(affine_result)
     print(f"  → Score: {affine_result['score']:.2f}")
-    
-    print("Trying Vigenère...")
-    vigenere_result = crack_vigenere(ciphertext)
-    results.append(vigenere_result)
-    print(f"  → Score: {vigenere_result['score']:.2f} | Key length: {vigenere_result['key_length']}")
     
     print("Trying Transposition...")
     transp_result = crack_transposition(ciphertext, min_key_len=4, max_key_len=7)
